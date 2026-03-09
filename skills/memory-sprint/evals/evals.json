@@ -1,0 +1,118 @@
+{
+  "skill_name": "memory-sprint",
+  "version": "1.2.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "start sprint 5",
+      "expected_behavior": "Check no active sprint, ask for sprint title/focus and goals, create sprint-5.md, update index.json with activeSprint: 5",
+      "success_criteria": [
+        "Active sprint checked",
+        "Sprint title/focus requested",
+        "sprint-5.md created with template",
+        "index.json updated"
+      ],
+      "notes": "Standard sprint start with number"
+    },
+    {
+      "id": 2,
+      "prompt": "end current sprint",
+      "expected_behavior": "Check active sprint exists, read sprint file, generate summary from goals/completed, update sprint file with end date and summary, set activeSprint to null",
+      "success_criteria": [
+        "Active sprint identified",
+        "Summary generated",
+        "Sprint file updated with end date",
+        "index.json activeSprint set to null"
+      ],
+      "notes": "Standard sprint end"
+    },
+    {
+      "id": 3,
+      "prompt": "show sprint summary",
+      "expected_behavior": "Show summary of active sprint if exists, otherwise show most recent completed sprint",
+      "success_criteria": [
+        "Correct sprint identified",
+        "Summary presented with goals, accomplishments"
+      ],
+      "notes": "Summary without sprint number"
+    },
+    {
+      "id": 4,
+      "prompt": "what did we accomplish in sprint 4?",
+      "expected_behavior": "Load sprint-4.md, present summary with completed items, goals achieved, decisions made",
+      "success_criteria": [
+        "sprint-4.md loaded",
+        "Completed items listed",
+        "Goals progress shown"
+      ],
+      "notes": "Historical sprint query"
+    },
+    {
+      "id": 5,
+      "prompt": "create sprint retrospective",
+      "expected_behavior": "Treat as sprint summary for active or most recent sprint, focus on what went well/challenges",
+      "success_criteria": [
+        "Summary/retrospective presented",
+        "Accomplishments and challenges included"
+      ],
+      "notes": "Retrospective trigger"
+    },
+    {
+      "id": 6,
+      "prompt": "begin new sprint",
+      "expected_behavior": "Start new sprint, auto-increment number from last sprint + 1",
+      "success_criteria": [
+        "Sprint number auto-determined",
+        "Sprint creation flow initiated"
+      ],
+      "notes": "Sprint start without explicit number"
+    },
+    {
+      "id": 7,
+      "prompt": "close sprint and start new one",
+      "expected_behavior": "Chain actions: end current sprint first, then start new sprint",
+      "success_criteria": [
+        "Current sprint ended properly",
+        "New sprint started with incremented number"
+      ],
+      "notes": "Chained actions"
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "e1",
+      "scenario": "Start sprint when one is already active",
+      "expected": "Warn user, offer to end current sprint first"
+    },
+    {
+      "id": "e2",
+      "scenario": "End sprint when none is active",
+      "expected": "Report no active sprint, list recent sprints"
+    },
+    {
+      "id": "e3",
+      "scenario": "Sprint file not found",
+      "expected": "Report sprint not found, list available sprints"
+    },
+    {
+      "id": "e4",
+      "scenario": "Start sprint N when it already exists",
+      "expected": "Report conflict, suggest next available number"
+    },
+    {
+      "id": "e5",
+      "scenario": "No sprints exist yet (summary request)",
+      "expected": "Report no sprints tracked, suggest starting sprint 1"
+    },
+    {
+      "id": "e6",
+      "scenario": "Sprint has been active > 30 days",
+      "expected": "Note the long duration, suggest considering closing it"
+    },
+    {
+      "id": "e7",
+      "scenario": "User skips sprint numbers (e.g., 1, 2, 5)",
+      "expected": "Allow gaps, note that sprints 3-4 are missing"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "skill_name": "memory-load",
+  "version": "1.2.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "what do you know about this project?",
+      "expected_behavior": "Load product.md, recent sprints, recent decisions. Present structured summary with project name, stack, current sprint, recent decisions count",
+      "success_criteria": [
+        "product.md content loaded",
+        "Sprint context loaded if exists",
+        "Structured summary presented",
+        "Token budget respected"
+      ],
+      "notes": "Most natural trigger phrase"
+    },
+    {
+      "id": 2,
+      "prompt": "load product context",
+      "expected_behavior": "Full context load following token budget allocation: product.md (40%), sprints (30%), decisions (20%), patterns (10%)",
+      "success_criteria": [
+        "All context sources checked",
+        "Budget allocation followed",
+        "Summary format used"
+      ],
+      "notes": "Direct trigger"
+    },
+    {
+      "id": 3,
+      "prompt": "recall what we decided about authentication",
+      "expected_behavior": "Load context with focus on authentication-related decisions, prioritize relevant content",
+      "success_criteria": [
+        "Searches for auth-related decisions",
+        "Relevant decisions prioritized in output"
+      ],
+      "notes": "Task-specific context load"
+    },
+    {
+      "id": 4,
+      "prompt": "show me the recent sprint summaries",
+      "expected_behavior": "Load only sprint context, show last N sprint summaries (per sprintRetention setting)",
+      "success_criteria": [
+        "Sprint summaries loaded",
+        "Other context sections skipped or minimized"
+      ],
+      "notes": "Scoped to sprints only"
+    },
+    {
+      "id": 5,
+      "prompt": "load context for working on the payment integration",
+      "expected_behavior": "Load full context but prioritize payment-related decisions and patterns in search",
+      "success_criteria": [
+        "Payment-related content prioritized",
+        "Full context still available"
+      ],
+      "notes": "Task-aware context loading"
+    },
+    {
+      "id": 6,
+      "prompt": "show product memory",
+      "expected_behavior": "Same as 'load product context' - full context load with summary",
+      "success_criteria": [
+        "Full context loaded",
+        "Summary presented"
+      ],
+      "notes": "Alternative trigger phrase"
+    },
+    {
+      "id": 7,
+      "prompt": "recall project",
+      "expected_behavior": "Load context, even with minimal trigger phrase",
+      "success_criteria": [
+        "Context loaded successfully"
+      ],
+      "notes": "Minimal trigger"
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "e1",
+      "scenario": "No .supermemory/ directory",
+      "expected": "Inform user memory not initialized, suggest memory-init"
+    },
+    {
+      "id": "e2",
+      "scenario": "Empty product.md",
+      "expected": "Note memory is sparse, suggest using memory-capture to add content"
+    },
+    {
+      "id": "e3",
+      "scenario": "No active sprint and no completed sprints",
+      "expected": "Skip sprint section, mention no sprints tracked yet"
+    },
+    {
+      "id": "e4",
+      "scenario": "Very large product.md (>160 lines)",
+      "expected": "Truncate to stay within token budget, note truncation"
+    },
+    {
+      "id": "e5",
+      "scenario": "Cloud mode but API unreachable",
+      "expected": "Fall back to local content, note cloud unavailable"
+    },
+    {
+      "id": "e6",
+      "scenario": "Corrupted config.json",
+      "expected": "Report error, suggest re-running memory-init"
+    }
+  ]
+}

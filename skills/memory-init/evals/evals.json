@@ -1,0 +1,168 @@
+{
+  "skill_name": "memory-init",
+  "version": "1.3.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "setup memory for this project",
+      "expected_behavior": "Ask about Supermemory integration status first (Yes/Setup now/Local only), then proceed based on choice",
+      "success_criteria": [
+        "Supermemory integration status asked",
+        ".supermemory/ directory created",
+        "config.json has correct mode and project name",
+        ".gitignore updated with config.json entry"
+      ],
+      "notes": "Most common trigger. Should ask about Supermemory first."
+    },
+    {
+      "id": 2,
+      "prompt": "init product memory with supermemory cloud",
+      "expected_behavior": "Skip to Supermemory setup, ask for API key, validate format (starts with sm_), test connection, set mode to 'supermemory'",
+      "success_criteria": [
+        "API key requested and validated",
+        "Connection test performed",
+        "config.json mode is 'supermemory'",
+        "config.json contains apiKey and containerTag"
+      ],
+      "notes": "Tests explicit cloud mode setup path"
+    },
+    {
+      "id": 3,
+      "prompt": "I want to track this project's decisions and patterns",
+      "expected_behavior": "Recognize as memory-init trigger, ask about Supermemory status, proceed with setup flow",
+      "success_criteria": [
+        "Skill triggered correctly",
+        "Supermemory integration question asked",
+        "User informed about decisions.md and patterns.md"
+      ],
+      "notes": "Implicit trigger without saying 'init' or 'setup'"
+    },
+    {
+      "id": 4,
+      "prompt": "configure memory storage",
+      "expected_behavior": "Start memory-init flow, ask about Supermemory first, then storage mode selection based on answer",
+      "success_criteria": [
+        "Supermemory status asked first",
+        "Storage mode options presented if user has Supermemory",
+        "Local mode set if user chooses to skip cloud"
+      ],
+      "notes": "Tests storage-focused entry point with new flow"
+    },
+    {
+      "id": 5,
+      "prompt": "setup memory for my-app",
+      "expected_behavior": "Use 'my-app' as project name (sanitized), ask about Supermemory, proceed with setup",
+      "success_criteria": [
+        "Project name extracted from prompt",
+        "Supermemory integration asked",
+        "config.json project field set to 'my-app'"
+      ],
+      "notes": "Tests project name extraction from prompt"
+    },
+    {
+      "id": 6,
+      "prompt": "init memory",
+      "expected_behavior": "Start memory-init flow with auto-detection of project name, ask about Supermemory integration",
+      "success_criteria": [
+        "Project name auto-detected",
+        "Supermemory integration status asked",
+        "User asked to confirm project name"
+      ],
+      "notes": "Minimal trigger phrase"
+    },
+    {
+      "id": 7,
+      "prompt": "setup memory with hybrid mode",
+      "expected_behavior": "Set mode to 'hybrid', request API key, test connection, explain hybrid sync behavior (local-first + cloud)",
+      "success_criteria": [
+        "config.json mode is 'hybrid'",
+        "API key requested and validated",
+        "Connection tested",
+        "cache/ directory created"
+      ],
+      "notes": "Tests hybrid mode setup"
+    },
+    {
+      "id": 8,
+      "prompt": "init memory, I don't have supermemory",
+      "expected_behavior": "Offer to guide Supermemory setup OR proceed with local-only mode",
+      "success_criteria": [
+        "MCP installation option offered",
+        "API key setup option offered",
+        "Local mode fallback offered",
+        "User choice respected"
+      ],
+      "notes": "Tests new Supermemory setup guidance flow"
+    },
+    {
+      "id": 9,
+      "prompt": "setup memory, just use local mode",
+      "expected_behavior": "Skip Supermemory questions, set mode to 'local', create files without API key",
+      "success_criteria": [
+        "No API key requested",
+        "config.json mode is 'local'",
+        "supermemory.apiKey is null in config"
+      ],
+      "notes": "Tests explicit local mode request"
+    },
+    {
+      "id": 10,
+      "prompt": "init memory and help me install supermemory mcp",
+      "expected_behavior": "Guide through MCP server installation with npx command, explain MCP settings config, offer to continue with API key setup",
+      "success_criteria": [
+        "MCP installation command provided",
+        "Manual MCP config shown",
+        "Option to continue with project-level cloud features offered"
+      ],
+      "notes": "Tests MCP installation guidance"
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "e1",
+      "scenario": "Run init when .supermemory/ already exists",
+      "expected": "Inform user memory is already initialized, suggest reconfigure or capture commands",
+      "should_not": "Overwrite existing config or files"
+    },
+    {
+      "id": "e2",
+      "scenario": "Invalid API key format (doesn't start with sm_)",
+      "expected": "Reject key, explain correct format, allow 2 retries, then offer local mode fallback"
+    },
+    {
+      "id": "e3",
+      "scenario": "No package.json in directory",
+      "expected": "Use directory name as project name, ask user to confirm"
+    },
+    {
+      "id": "e4",
+      "scenario": "Monorepo with workspaces",
+      "expected": "Detect workspaces, ask which package to track or offer to track root"
+    },
+    {
+      "id": "e5",
+      "scenario": "API key valid format but connection fails",
+      "expected": "Report connection failure, offer options: try different key, continue with local mode, or cancel"
+    },
+    {
+      "id": "e6",
+      "scenario": "User starts MCP install then wants to cancel",
+      "expected": "Allow graceful exit to local mode, do not leave setup in broken state"
+    },
+    {
+      "id": "e7",
+      "scenario": "User has MCP server but doesn't want project-level cloud features",
+      "expected": "Set mode to 'local', explain MCP handles cloud features separately"
+    },
+    {
+      "id": "e8",
+      "scenario": "Network offline during connection test",
+      "expected": "Detect network issue, suggest local mode with option to add cloud later"
+    },
+    {
+      "id": "e9",
+      "scenario": "User changes mind mid-setup (e.g., started cloud, wants local)",
+      "expected": "Allow mode change at any point before final confirmation"
+    }
+  ]
+}

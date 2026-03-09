@@ -1,0 +1,45 @@
+{
+  "lastUpdated": 1741492800000,
+  "skills": [
+    {
+      "skillId": "memory-init",
+      "name": "memory-init",
+      "description": "Initialize product memory for any project. Creates local markdown storage and/or connects to Supermemory cloud API. Use when starting to track a project's context, decisions, and sprint history. Triggers on: init memory, setup memory, start tracking, configure memory storage.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    },
+    {
+      "skillId": "memory-capture",
+      "name": "memory-capture",
+      "description": "Save decisions, patterns, facts, and sprint notes to product memory. Captures context for future sessions. Use whenever saying 'remember this', 'capture this decision', 'save to memory', or 'add to sprint notes'.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    },
+    {
+      "skillId": "memory-load",
+      "name": "memory-load",
+      "description": "Load product context into the current session. Reads product facts, recent decisions, and sprint history. Use at session start or when asking 'what do you know about this project', 'load context', or 'recall project'.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    },
+    {
+      "skillId": "memory-query",
+      "name": "memory-query",
+      "description": "Search product memory with natural language questions. Finds decisions, patterns, and sprint history. Use when asking 'why did we choose X', 'when did we decide Y', 'what patterns do we use', or 'show me decisions from sprint N'.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    },
+    {
+      "skillId": "memory-sprint",
+      "name": "memory-sprint",
+      "description": "Manage sprint lifecycle: start, end, and summarize sprints. Tracks goals, decisions, and accomplishments per sprint. Use when saying 'start sprint N', 'end sprint', 'sprint summary', or 'sprint retrospective'.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    }
+  ]
+}

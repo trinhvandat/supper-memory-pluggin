@@ -1,0 +1,7 @@
+{
+  "tool_name": "Read",
+  "tool_input_preview": "{\"file_path\":\"/Users/dat.trinhvan/Workspaces/Projects/claude-marketplace/super-memory-pluggin/skills/memory-init/assets\"}",
+  "error": "EISDIR: illegal operation on a directory, read",
+  "timestamp": "2026-03-09T04:22:01.983Z",
+  "retry_count": 2
+}

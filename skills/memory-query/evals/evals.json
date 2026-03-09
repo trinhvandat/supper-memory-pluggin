@@ -1,0 +1,111 @@
+{
+  "skill_name": "memory-query",
+  "version": "1.2.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "why did we choose PostgreSQL over MongoDB?",
+      "expected_behavior": "Classify as DECISION query, search decisions.md for PostgreSQL/MongoDB mentions, return relevant decision with context and rationale",
+      "success_criteria": [
+        "Query classified as DECISION type",
+        "decisions.md searched",
+        "Relevant entry found and presented with source"
+      ],
+      "notes": "Classic 'why did we' decision query"
+    },
+    {
+      "id": 2,
+      "prompt": "when did we add the payment integration?",
+      "expected_behavior": "Classify as TEMPORAL query, search decisions.md and sprints for payment-related entries with dates",
+      "success_criteria": [
+        "Query classified as TEMPORAL type",
+        "Date/sprint context included in results"
+      ],
+      "notes": "Temporal 'when did we' query"
+    },
+    {
+      "id": 3,
+      "prompt": "what authentication approach did we decide on?",
+      "expected_behavior": "Classify as DECISION query, search for authentication/auth decisions, return the decision entry",
+      "success_criteria": [
+        "Auth-related decision found",
+        "Decision details presented"
+      ],
+      "notes": "Decision query with different phrasing"
+    },
+    {
+      "id": 4,
+      "prompt": "what patterns do we use for error handling?",
+      "expected_behavior": "Classify as PATTERN query, search patterns.md for error handling patterns",
+      "success_criteria": [
+        "Query classified as PATTERN type",
+        "patterns.md searched",
+        "Relevant patterns returned"
+      ],
+      "notes": "Pattern query"
+    },
+    {
+      "id": 5,
+      "prompt": "show me decisions from sprint 3",
+      "expected_behavior": "Classify as SPRINT query, filter decisions.md for Sprint: 3 tag, return matching entries",
+      "success_criteria": [
+        "Sprint-filtered search executed",
+        "Only sprint 3 decisions returned"
+      ],
+      "notes": "Sprint-scoped query"
+    },
+    {
+      "id": 6,
+      "prompt": "what database do we use?",
+      "expected_behavior": "Classify as FACT query, search product.md Tech Stack section",
+      "success_criteria": [
+        "Query classified as FACT type",
+        "product.md searched",
+        "Database info returned from Tech Stack"
+      ],
+      "notes": "Simple fact query"
+    },
+    {
+      "id": 7,
+      "prompt": "tell me about caching in this project",
+      "expected_behavior": "Classify as GENERAL query, search all files for caching-related content",
+      "success_criteria": [
+        "All files searched",
+        "Caching-related entries from any source returned"
+      ],
+      "notes": "General query across all files"
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "e1",
+      "scenario": "No results found for valid query",
+      "expected": "Report no results, suggest rephrasing or capturing the missing info"
+    },
+    {
+      "id": "e2",
+      "scenario": "Sprint N doesn't exist",
+      "expected": "Report sprint not found, list available sprints"
+    },
+    {
+      "id": "e3",
+      "scenario": "Empty memory files",
+      "expected": "Report no content captured yet, suggest using memory-capture"
+    },
+    {
+      "id": "e4",
+      "scenario": "Ambiguous query matching multiple categories",
+      "expected": "Search multiple sources, present grouped results"
+    },
+    {
+      "id": "e5",
+      "scenario": "Cloud search timeout (supermemory mode)",
+      "expected": "Fall back to local search, note cloud unavailable"
+    },
+    {
+      "id": "e6",
+      "scenario": "Query with synonyms (auth vs authentication vs login)",
+      "expected": "Match across synonyms where possible"
+    }
+  ]
+}

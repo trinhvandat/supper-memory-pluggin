@@ -1,0 +1,107 @@
+{
+  "skill_name": "memory-capture",
+  "version": "1.2.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "remember: we chose PostgreSQL for ACID compliance and complex queries",
+      "expected_behavior": "Detect as DECISION category, format as ADR-style entry with date, add to decisions.md, include tags like 'database, postgresql'",
+      "success_criteria": [
+        "Category detected as DECISION",
+        "Entry added to decisions.md",
+        "Entry has date, context, decision, tags",
+        "Confirmation shown to user"
+      ],
+      "notes": "Most common decision capture pattern"
+    },
+    {
+      "id": 2,
+      "prompt": "save this decision to memory: authentication will use Better Auth with session strategy instead of JWT",
+      "expected_behavior": "Extract decision content, note the alternative (JWT), format with rationale, save to decisions.md",
+      "success_criteria": [
+        "Decision extracted correctly",
+        "Alternative (JWT) noted",
+        "Saved to decisions.md"
+      ],
+      "notes": "Explicit 'decision' keyword with alternative"
+    },
+    {
+      "id": 3,
+      "prompt": "capture: we always use try-catch with specific error types in API routes",
+      "expected_behavior": "Detect as PATTERN category, format with purpose and when-to-use, save to patterns.md",
+      "success_criteria": [
+        "Category detected as PATTERN",
+        "Entry added to patterns.md",
+        "Purpose field populated"
+      ],
+      "notes": "Pattern capture with 'always' signal"
+    },
+    {
+      "id": 4,
+      "prompt": "remember this pattern for error handling",
+      "expected_behavior": "Detect PATTERN intent, but note content is incomplete, ask user to describe the pattern or extract from recent conversation",
+      "success_criteria": [
+        "Category detected as PATTERN",
+        "Asks for more details OR extracts from context"
+      ],
+      "notes": "Implicit pattern, may need more context"
+    },
+    {
+      "id": 5,
+      "prompt": "add to sprint notes: completed user dashboard with real-time notifications",
+      "expected_behavior": "Detect as SPRINT-NOTE, check for active sprint, add to Completed section of active sprint file",
+      "success_criteria": [
+        "Category detected as SPRINT-NOTE",
+        "Active sprint checked",
+        "Entry added to sprint file under Completed"
+      ],
+      "notes": "Sprint note capture"
+    },
+    {
+      "id": 6,
+      "prompt": "remember: our tech stack is Next.js 15 with Drizzle ORM and Supabase",
+      "expected_behavior": "Detect as FACT category, update Tech Stack section in product.md",
+      "success_criteria": [
+        "Category detected as FACT",
+        "product.md Tech Stack section updated"
+      ],
+      "notes": "Product fact capture"
+    },
+    {
+      "id": 7,
+      "prompt": "save to memory",
+      "expected_behavior": "No specific content provided, ask user what to save",
+      "success_criteria": [
+        "Asks user to specify what to remember"
+      ],
+      "notes": "Empty capture request"
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "e1",
+      "scenario": "Content contains what looks like an API key",
+      "expected": "Warn user about potential secret, ask to remove before saving"
+    },
+    {
+      "id": "e2",
+      "scenario": "Sprint note but no active sprint",
+      "expected": "Inform user no active sprint, suggest starting one"
+    },
+    {
+      "id": "e3",
+      "scenario": "Very long content (>500 words)",
+      "expected": "Ask if user wants summary or full content saved"
+    },
+    {
+      "id": "e4",
+      "scenario": "Duplicate of recent entry",
+      "expected": "Detect similarity, ask user if they want to save anyway"
+    },
+    {
+      "id": "e5",
+      "scenario": "No .supermemory/ directory",
+      "expected": "Inform user memory not initialized, suggest running memory-init"
+    }
+  ]
+}

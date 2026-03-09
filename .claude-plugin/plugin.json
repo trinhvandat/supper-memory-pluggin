@@ -1,0 +1,14 @@
+{
+  "name": "super-memory-pluggin",
+  "version": "1.3.0",
+  "description": "Persistent product memory for Claude Code. Solve context window amnesia across sprints with local markdown storage and Supermemory cloud API integration.",
+  "author": {
+    "name": "ShipWithAI",
+    "email": "hello@shipwithai.io",
+    "url": "https://shipwithai.io"
+  },
+  "license": "Source Available",
+  "homepage": "https://shipwithai.io/plugins/super-memory",
+  "repository": "https://github.com/shipwithai/super-memory-pluggin",
+  "keywords": ["memory", "context", "sprint", "decisions", "architecture", "long-term"]
+}
