@@ -27,7 +27,7 @@ After sprint 10, Claude forgets everything from sprint 1. This plugin solves tha
 
 ```bash
 # Clone or download this plugin
-git clone https://github.com/shipwithai/super-memory-pluggin.git
+git clone https://github.com/trinhvandat/supper-memory-pluggin.git
 
 # Copy to Claude Code plugins directory
 cp -r super-memory-pluggin ~/.claude/plugins/super-memory-pluggin
@@ -38,12 +38,12 @@ cp -r super-memory-pluggin ~/.claude/plugins/super-memory-pluggin
 ```bash
 # Clone directly into plugins directory
 cd ~/.claude/plugins
-git clone https://github.com/shipwithai/super-memory-pluggin.git
+git clone https://github.com/trinhvandat/supper-memory-pluggin.git
 ```
 
 ### Method 3: Download ZIP
 
-1. Download the ZIP from [GitHub Releases](https://github.com/shipwithai/super-memory-pluggin/releases)
+1. Download the ZIP from [GitHub Releases](https://github.com/trinhvandat/supper-memory-pluggin/releases)
 2. Extract to `~/.claude/plugins/super-memory-pluggin`
 3. Verify the structure:
    ```
