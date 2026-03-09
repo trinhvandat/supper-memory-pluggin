@@ -1,7 +1,7 @@
 ---
 name: memory-init
 description: "Initialize product memory for any project. Creates local markdown storage and/or connects to Supermemory cloud API. Use when starting to track a project's context, decisions, and sprint history. Triggers on: init memory, setup memory, start tracking, configure memory storage, start fresh memory."
-version: 1.3.0
+version: 2.0.0
 ---
 
 # Memory Init
@@ -255,6 +255,42 @@ Read `assets/product.md.template` and fill in:
 
 Write to `.supermemory/product.md`.
 
+### Step 7a: Configure Auto-Capture (Optional)
+
+Ask user:
+```
+Would you like to enable auto-capture?
+This automatically saves significant tool actions to memory:
+- Code edits (Edit tool)
+- New files (Write tool)
+- Git commits, test runs (Bash)
+
+A) Yes, enable auto-capture (recommended)
+   → Set autoCapture.enabled = true
+
+B) No, I'll capture manually with "remember:"
+   → Set autoCapture.enabled = false (default)
+
+C) Let me configure custom settings
+   → Guide through tool/command selection
+```
+
+Wait for user response.
+
+**IF user chooses A (Enable):**
+- Set config.autoCapture.enabled = true
+- Tell user: "Auto-capture enabled. Significant actions will be saved automatically."
+
+**IF user chooses B (Manual):**
+- Keep config.autoCapture.enabled = false (default)
+- Tell user: "Manual mode. Use 'remember:' to save context."
+
+**IF user chooses C (Configure):**
+1. Ask which tools to capture: "Which tools should auto-capture track? (Edit/Write/Bash - default all)"
+2. For Bash, ask: "Which Bash commands? (git commit, test, install - default all)"
+3. Ask significance threshold: "Capture sensitivity? (low=everything, medium=recommended, high=major only)"
+4. Update config.autoCapture with selections
+
 ### Step 8: Create Empty Log Files
 
 Create `.supermemory/decisions.md`:
@@ -284,6 +320,35 @@ Create `.supermemory/sprints/index.json`:
 }
 ```
 
+### Step 8a: Create Events Directory (if autoCapture enabled)
+
+```
+IF config.autoCapture.enabled == true:
+  Create `.supermemory/events/` directory
+  Create `.supermemory/events/index.json`:
+```
+```json
+{
+  "version": "1.0.0",
+  "sessions": [],
+  "stats": { "totalSessions": 0, "totalEvents": 0 }
+}
+```
+
+### Step 8b: Create Preferences File
+
+Create `.supermemory/preferences.json`:
+```json
+{
+  "version": "1.0.0",
+  "lastUpdated": "[CURRENT_TIMESTAMP]",
+  "codingStyle": {},
+  "toolPreferences": {},
+  "architectureChoices": {},
+  "namingConventions": {}
+}
+```
+
 ### Step 9: Update .gitignore
 
 Read existing `.gitignore` file (create if doesn't exist).
@@ -308,11 +373,14 @@ Tell user: "Added .supermemory/config.json to .gitignore to protect your API key
 List all created files:
 ```
 Created .supermemory/ directory:
-  ✓ config.json (mode: [mode])
+  ✓ config.json (mode: [mode], autoCapture: [enabled/disabled])
   ✓ product.md
   ✓ decisions.md
   ✓ patterns.md
+  ✓ preferences.json
   ✓ sprints/index.json
+  ✓ events/ (if autoCapture enabled)
+  ✓ events/index.json (if autoCapture enabled)
   ✓ Updated .gitignore
 ```
 
@@ -324,6 +392,8 @@ Next steps:
 - "remember: [any decision or fact]" → save to memory
 - "load product context" → recall project context
 - "start sprint 1" → begin sprint tracking
+- "enable auto-capture" → configure automatic memory capture
+- "show my preferences" → view learned preferences
 
 Your product context will persist across all future sessions.
 ```

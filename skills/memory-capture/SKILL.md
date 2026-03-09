@@ -1,7 +1,7 @@
 ---
 name: memory-capture
 description: "Save decisions, patterns, facts, and sprint notes to product memory. Captures context for future sessions. Use whenever saying 'remember this', 'capture this decision', 'save to memory', 'add to sprint notes', or 'remember this pattern'."
-version: 1.2.0
+version: 2.0.0
 ---
 
 # Memory Capture
@@ -55,18 +55,32 @@ Classify the content into one of 4 categories:
 ```
 Parse content for category signals:
 
-IF contains "decide/decided/chose/choose/selected"
-   AND contains reasoning ("because", "since", "over", "instead of"):
+**Explicit Capture Triggers:**
+remember, capture, save, note, record, log this, store this, keep track, don't forget, jot down
+
+**Decision Signals:**
+decide, decided, chose, choose, selected, picked, went with, opted for, settling on, concluded, determined
++ reasoning ("because", "since", "over", "instead of")
+
+**Pattern Signals:**
+pattern, convention, standard, always use, best practice, the way we do, our approach, boilerplate, template
+
+**Sprint Signals:**
+completed, done, shipped, finished, delivered, released, launched, merged, deployed, wrapped up
+
+**Fact Signals:**
+we use, built with, powered by, our setup, configured with, our stack, our architecture
+
+IF contains decision signals AND reasoning:
    → Category: DECISION
 
-ELSE IF contains "pattern/convention/always/standard/approach/how we":
+ELSE IF contains pattern signals:
    → Category: PATTERN
 
-ELSE IF contains "sprint/completed/done/shipped/finished/accomplished":
-   AND active sprint exists in sprints/index.json:
+ELSE IF contains sprint signals AND active sprint exists in sprints/index.json:
    → Category: SPRINT-NOTE
 
-ELSE IF contains "stack/using/architecture/tech/product is/our database":
+ELSE IF contains fact signals:
    → Category: FACT
 
 ELSE:
@@ -76,6 +90,28 @@ ELSE:
      C) Sprint note — we completed X in this sprint
      D) Product fact — our product uses X"
    → Wait for response.
+```
+
+### Step 3a: False Positive Prevention
+
+Before capturing, verify the signal is intentional:
+
+```
+1. Signal keyword must be:
+   - At sentence start, OR
+   - After a colon separator (e.g., "remember: X"), OR
+   - Part of a clear command phrase
+
+2. Skip capture if keyword appears inside:
+   - Code blocks (``` or single backticks)
+   - Quoted text ("..." or '...')
+   - File paths or URLs
+
+3. Reject incidental mentions:
+   - "I forget the exact number" → NOT a capture trigger
+   - "Don't forget: use tabs" → IS a capture trigger
+   - "The function remembers state" → NOT a capture trigger
+   - "Remember this pattern: X" → IS a capture trigger
 ```
 
 ### Step 4: Format Content

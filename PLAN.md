@@ -476,5 +476,332 @@ This plan covers:
 
 **Ready to proceed with implementation?**
 
-- [ ] Approved - Start implementation
+- [X] Approved - Start implementation (Original plan completed)
 - [ ] Needs changes - See comments below
+
+---
+
+# UPDATE PLAN: Add Auto-Capture Configuration to memory-init
+
+> Date: 2026-03-09
+> Plugin: super-memory-pluggin v1.0.0 → v2.0.0
+> Type: [X] Feature Add
+> Status: PENDING USER APPROVAL
+
+---
+
+## 1. Current State Summary (Audit)
+
+**Skills Inventory:**
+| Skill | Version | Lines | Status | Notes |
+|-------|---------|-------|--------|-------|
+| memory-init | 1.3.0 | 350 | ✅ Active | Core initialization skill |
+| memory-capture | 2.0.0 | ~400 | ✅ Active | Recently updated with expanded triggers |
+| memory-load | 1.x | ? | ✅ Active | Context loading |
+| memory-query | 1.x | ? | ✅ Active | Natural language search |
+| memory-sprint | 1.x | ? | ✅ Active | Sprint management |
+
+**Dependency Map:**
+- memory-init → foundational (all other skills depend on it)
+- memory-capture → depends on memory-init (needs config.json)
+- memory-load → depends on memory-init (reads .supermemory/)
+- memory-query → depends on memory-init (reads .supermemory/)
+- memory-sprint → depends on memory-init (reads/writes sprints/)
+
+**Health Check:**
+- ✅ SKILL.md files follow standards
+- ✅ manifest.json matches skills
+- ✅ CHANGELOG.md up to date (v2.0.0 entry for memory-capture)
+- ✅ References exist in proper locations
+
+**Issues Detected:**
+- None critical
+- memory-init SKILL.md is 350 lines (within acceptable range < 500)
+
+---
+
+## 2. What Changes and Why
+
+### Need:
+Add auto-capture configuration during memory initialization to support the new auto-capture feature (part of v2.0.0 release). This allows users to configure automatic memory capture of significant tool actions (Edit, Write, Bash commands) during the init flow.
+
+### Proposed Solution:
+1. Update version to 2.0.0 (coordinated with memory-capture v2.0.0)
+2. Add Step 7a (after creating product.md) to configure auto-capture settings
+3. Add Step 8a to create events/ directory structure when auto-capture is enabled
+4. Add Step 8b to create preferences.json file
+5. Update Step 10 verification output to include new files
+6. Update next steps message to mention auto-capture configuration
+
+---
+
+## 3. Impact Analysis
+
+### Files MODIFIED:
+| File | What Changes | Risk | Backward Compatible? |
+|------|-------------|------|---------------------|
+| skills/memory-init/SKILL.md | Add Steps 7a, 8a, 8b; update Steps 10, frontmatter | Low | ✅ Yes (additive only) |
+
+### Files CREATED:
+None (templates already exist in assets/)
+
+### Files NOT TOUCHED (and why):
+| File | Reason |
+|------|--------|
+| skills/memory-capture/* | Already updated to v2.0.0 |
+| skills/memory-load/* | Unrelated to init changes |
+| skills/memory-query/* | Unrelated to init changes |
+| skills/memory-sprint/* | Unrelated to init changes |
+| manifest.json | Skill descriptions unchanged (may need timestamp update) |
+| assets/config.json.template | Already has autoCapture fields |
+| references/* | No new reference content needed |
+
+### Skills AFFECTED by this change:
+| Skill | How Affected | Action Needed |
+|-------|-------------|---------------|
+| memory-init | Direct change | Update + test |
+| memory-capture | Indirectly benefits (reads autoCapture config) | Regression test |
+| All others | No impact | None |
+
+---
+
+## 4. Backward Compatibility
+
+### Will existing users be affected?
+- [X] No — purely additive change
+
+**Why backward compatible:**
+- New steps are optional (user can choose "No" to auto-capture)
+- Default behavior (autoCapture.enabled = false) matches current behavior
+- Existing config.json files without autoCapture fields will work (skills check for presence)
+- No changes to file structure for users who skip auto-capture
+- Old SKILL.md workflow still works if user skips new steps
+
+**Migration steps for existing users:**
+None required. Users who already ran memory-init can:
+- Manually add autoCapture settings to config.json if desired
+- Or re-run memory-init (Step 1 check prevents overwrite/data loss)
+
+---
+
+## 5. Testing Plan
+
+### Existing functionality (regression):
+- [ ] Test: "init memory for this project" → should work as before, allowing opt-out of auto-capture
+- [ ] Test: "setup memory with local mode" → Step 7a offers auto-capture but allows skip
+- [ ] Test: "init memory with supermemory cloud" → All existing steps complete successfully
+
+### New/changed functionality:
+- [ ] Test: "init memory" + choose auto-capture option A (enable) → creates events/ directory
+- [ ] Test: "init memory" + choose auto-capture option B (no) → no events/ directory
+- [ ] Test: "init memory" + choose auto-capture option C (configure) → guides through custom config
+- [ ] Test: Verify preferences.json is created in all paths
+- [ ] Test: Verify Step 10 output lists all new files correctly
+- [ ] Test: Auto-capture config in config.json has correct structure
+
+---
+
+## 6. Version Bump
+
+Current: v1.3.0
+New: v2.0.0
+
+Reason: **Major** version bump because:
+- Coordinated release with memory-capture v2.0.0
+- Adds significant new feature (auto-capture configuration)
+- Part of plugin-wide v2.0.0 milestone
+- User-visible feature addition that changes initialization flow
+
+**Note:** While technically backward compatible (no breaking changes), the coordinated v2.0.0 release across memory-init and memory-capture signifies a major feature milestone for the entire plugin.
+
+---
+
+## 7. Implementation Steps (in order)
+
+1. [ ] Update frontmatter: version 1.3.0 → 2.0.0
+2. [ ] Add Step 7a: Configure Auto-Capture (after Step 7: Create product.md)
+   - User prompt with options A/B/C
+   - Conditional logic based on user choice
+   - Set autoCapture.enabled in config
+3. [ ] Add Step 8a: Create Events Directory (conditional on autoCapture.enabled)
+   - Create .supermemory/events/
+   - Create .supermemory/events/index.json with initial structure
+4. [ ] Add Step 8b: Create Preferences File (always created)
+   - Create .supermemory/preferences.json with initial structure
+5. [ ] Renumber subsequent steps if needed (Step 8 → 9, Step 9 → 10, etc.)
+6. [ ] Update Step 10: Verify and Confirm
+   - Add preferences.json to created files list
+   - Conditionally add events/ and events/index.json
+7. [ ] Update next steps message
+   - Add "enable auto-capture" → configure automatic memory capture
+8. [ ] Update CHANGELOG.md with new entry for memory-init v2.0.0
+9. [ ] Verify: Read modified SKILL.md to ensure formatting is correct
+10. [ ] Update manifest.json timestamp if needed
+
+---
+
+## 8. Specific Change Details
+
+### Change 1: Update Frontmatter Version
+**Location:** Line 4
+**Old:** `version: 1.3.0`
+**New:** `version: 2.0.0`
+
+### Change 2: Add Step 7a (Configure Auto-Capture)
+**Location:** After line ~256 (after Step 7 ends: "Write to `.supermemory/product.md`.")
+**Content:**
+```markdown
+### Step 7a: Configure Auto-Capture (Optional)
+
+Ask user:
+```
+Would you like to enable auto-capture?
+This automatically saves significant tool actions to memory:
+- Code edits (Edit tool)
+- New files (Write tool)
+- Git commits, test runs (Bash)
+
+A) Yes, enable auto-capture (recommended)
+   → Set autoCapture.enabled = true
+
+B) No, I'll capture manually with "remember:"
+   → Set autoCapture.enabled = false (default)
+
+C) Let me configure custom settings
+   → Guide through tool/command selection
+```
+
+Wait for user response.
+
+**IF user chooses A (Enable):**
+Set config.autoCapture.enabled = true
+Tell user: "Auto-capture enabled. Significant actions will be saved automatically."
+
+**IF user chooses C (Configure):**
+1. Ask which tools to capture: Edit? Write? Bash?
+2. For Bash, ask which commands: git commit? test? install?
+3. Ask significance threshold: low (capture everything) / medium / high (only major changes)
+4. Update config accordingly
+```
+
+### Change 3: Add Step 8a (Create Events Directory)
+**Location:** After Step 7a ends
+**Content:**
+```markdown
+### Step 8a: Create Events Directory (if autoCapture enabled)
+
+IF autoCapture.enabled == true:
+  Create `.supermemory/events/` directory
+  Create `.supermemory/events/index.json`:
+  ```json
+  {
+    "version": "1.0.0",
+    "sessions": [],
+    "stats": { "totalSessions": 0, "totalEvents": 0 }
+  }
+  ```
+```
+
+### Change 4: Add Step 8b (Create Preferences File)
+**Location:** After Step 8a ends
+**Content:**
+```markdown
+### Step 8b: Create Preferences File
+
+Create `.supermemory/preferences.json`:
+```json
+{
+  "version": "1.0.0",
+  "lastUpdated": "[CURRENT_TIMESTAMP]",
+  "codingStyle": {},
+  "toolPreferences": {},
+  "architectureChoices": {},
+  "namingConventions": {}
+}
+```
+```
+
+### Change 5: Renumber Old Step 8 → Step 9 (Create Empty Log Files)
+Keep content as-is, just update header.
+
+### Change 6: Renumber Old Step 9 → Step 10 (Update .gitignore)
+Keep content as-is, just update header.
+
+### Change 7: Update Old Step 10 → Step 11 (Verify and Confirm)
+**Location:** Around line 307-317
+**Additions to created files list:**
+```markdown
+Created .supermemory/ directory:
+  ✓ config.json (mode: [mode])
+  ✓ product.md
+  ✓ decisions.md
+  ✓ patterns.md
+  ✓ sprints/index.json
+  ✓ preferences.json
+  ✓ events/ (if auto-capture enabled)
+  ✓ events/index.json (if auto-capture enabled)
+  ✓ Updated .gitignore
+```
+
+### Change 8: Update Next Steps Message
+**Location:** Around line 325-327
+**Addition:**
+```markdown
+Next steps:
+- "remember: [any decision or fact]" → save to memory
+- "load product context" → recall project context
+- "start sprint 1" → begin sprint tracking
+- "enable auto-capture" → configure automatic memory capture (if not done during init)
+```
+
+---
+
+## 9. Post-Update Verification Checklist
+
+- [ ] SKILL.md syntax is valid (no broken markdown)
+- [ ] All step numbers are sequential and correct
+- [ ] Line count: 350 → ~430 lines (estimate, still well under 500 limit)
+- [ ] Frontmatter version updated to 2.0.0
+- [ ] CHANGELOG.md has entry for memory-init 2.0.0
+- [ ] Run regression test: "init memory" with skip auto-capture option
+- [ ] Run new feature test: "init memory" with enable auto-capture option
+- [ ] Verify all reference files still accessible
+- [ ] Check manifest.json timestamp (update if needed)
+- [ ] No duplicate step numbers
+- [ ] All conditional logic is clear (IF/THEN)
+
+---
+
+## 10. CHANGELOG Entry to Add
+
+```markdown
+## [2.0.0] - 2026-03-09
+
+### Added - memory-init v2.0.0
+- **Auto-capture configuration**: New Step 7a prompts user to configure automatic memory capture during initialization
+- **Events directory**: Creates `.supermemory/events/` directory structure when auto-capture is enabled
+- **Preferences file**: Creates `.supermemory/preferences.json` to store user coding preferences
+- **Enhanced verification**: Step 10 now lists all created files including new preferences.json and events/
+- **Updated next steps**: Mentions auto-capture configuration option
+
+### Changed
+- memory-init version: 1.3.0 → 2.0.0 (coordinated with memory-capture v2.0.0)
+- Step numbering: Previous Step 8-10 renumbered to 9-11 to accommodate new steps
+```
+
+---
+
+## 11. APPROVAL REQUEST
+
+This update plan covers:
+- [X] Complete audit of current plugin state
+- [X] Impact analysis (modified/created/untouched files)
+- [X] Backward compatibility assessment
+- [X] Regression + new feature test plan
+- [X] Version bump justification
+- [X] Step-by-step implementation plan
+- [X] Specific edit locations and content
+- [X] Post-update verification checklist
+- [X] CHANGELOG entry
+
+**User approval required to proceed with implementation.**

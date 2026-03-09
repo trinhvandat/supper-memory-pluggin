@@ -1,0 +1,18 @@
+# Super Memory Plugin Development
+.supermemory/
+.env*
+*.log
+
+# Node
+node_modules/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Claude Code State
+.omc/
+.claude/settings.local.json
+
+# Test artifacts
+test-projects/

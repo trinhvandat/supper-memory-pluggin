@@ -12,7 +12,7 @@
     {
       "skillId": "memory-capture",
       "name": "memory-capture",
-      "description": "Save decisions, patterns, facts, and sprint notes to product memory. Captures context for future sessions. Use whenever saying 'remember this', 'capture this decision', 'save to memory', or 'add to sprint notes'.",
+      "description": "Save decisions, patterns, facts, and sprint notes to product memory. Expanded capture triggers: 'remember', 'note', 'record', 'log this', 'capture decision', 'save pattern'. Includes false positive prevention for code blocks and incidental mentions.",
       "creatorType": "community",
       "updatedAt": "2026-03-09T00:00:00Z",
       "enabled": true
@@ -20,7 +20,7 @@
     {
       "skillId": "memory-load",
       "name": "memory-load",
-      "description": "Load product context into the current session. Reads product facts, recent decisions, and sprint history. Use at session start or when asking 'what do you know about this project', 'load context', or 'recall project'.",
+      "description": "Load product context into the current session. Reads product facts, recent decisions, sprint history, and preferences. Auto-loads on session start with --auto flag. Triggers on: 'load context', 'recall project', 'what do you know'.",
       "creatorType": "community",
       "updatedAt": "2026-03-09T00:00:00Z",
       "enabled": true
@@ -37,6 +37,30 @@
       "skillId": "memory-sprint",
       "name": "memory-sprint",
       "description": "Manage sprint lifecycle: start, end, and summarize sprints. Tracks goals, decisions, and accomplishments per sprint. Use when saying 'start sprint N', 'end sprint', 'sprint summary', or 'sprint retrospective'.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    },
+    {
+      "skillId": "memory-auto",
+      "name": "memory-auto",
+      "description": "Configure automatic capture of significant tool actions (code edits, git commits). Enable/disable auto-capture and customize which tools are tracked. Triggers on: 'enable auto-capture', 'disable auto-capture', 'auto-capture settings'.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    },
+    {
+      "skillId": "memory-capture-event",
+      "name": "memory-capture-event",
+      "description": "SYSTEM SKILL: Processes PostToolUse hook events and writes captured events to .supermemory/events/. Not user-invoked - called automatically by Claude Code hooks for Edit/Write/Bash tools.",
+      "creatorType": "community",
+      "updatedAt": "2026-03-09T00:00:00Z",
+      "enabled": true
+    },
+    {
+      "skillId": "memory-preferences",
+      "name": "memory-preferences",
+      "description": "Manage learned developer preferences and coding patterns. View, update, or reset preferences for personalized assistance. Triggers on: 'show my preferences', 'update preference', 'reset preferences', 'my coding style'.",
       "creatorType": "community",
       "updatedAt": "2026-03-09T00:00:00Z",
       "enabled": true

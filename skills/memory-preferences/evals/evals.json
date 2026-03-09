@@ -1,0 +1,82 @@
+{
+  "skill_name": "memory-preferences",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "show my preferences",
+      "expected_behavior": "Read preferences.json, display preferences grouped by category with confidence scores",
+      "success_criteria": [
+        "Shows codingStyle preferences",
+        "Shows toolPreferences",
+        "Shows confidence scores",
+        "Handles empty preferences gracefully"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "what patterns have you learned",
+      "expected_behavior": "Same as show preferences - display learned patterns",
+      "success_criteria": [
+        "Lists learned preferences by category"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "update preference",
+      "expected_behavior": "Ask which preference to update, accept new value, set confidence to 1.0",
+      "success_criteria": [
+        "Asks for preference category",
+        "Asks for preference key and value",
+        "Sets confidence to 1.0 (manual override)"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "reset preferences",
+      "expected_behavior": "Confirm with user, then delete preferences.json or reset to empty",
+      "success_criteria": [
+        "Asks for confirmation",
+        "Resets preferences if confirmed",
+        "Does not reset if user declines"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "my coding style",
+      "expected_behavior": "Show codingStyle category specifically",
+      "success_criteria": [
+        "Shows indentation preference",
+        "Shows quotes preference",
+        "Shows semicolons preference"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "I prefer tabs over spaces",
+      "expected_behavior": "Create/update preference for indentation = tabs with confidence 1.0",
+      "success_criteria": [
+        "Preference saved",
+        "Confidence set to 1.0",
+        "Category is codingStyle"
+      ]
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "e1",
+      "scenario": "No .supermemory/ directory exists",
+      "expected": "Report memory not initialized, suggest running memory-init"
+    },
+    {
+      "id": "e2",
+      "scenario": "preferences.json doesn't exist",
+      "expected": "Create empty preferences.json, show empty state message"
+    },
+    {
+      "id": "e3",
+      "scenario": "All preferences have low confidence (<0.7)",
+      "expected": "Show them but indicate they are preliminary/learning"
+    }
+  ]
+}

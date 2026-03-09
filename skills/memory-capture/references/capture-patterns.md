@@ -6,9 +6,9 @@
 Architectural and technical decisions with rationale.
 
 **Trigger signals:**
-- "decide", "decided", "chose", "choose", "picked", "selected"
-- "because", "rationale", "reason"
-- "instead of", "over", "vs"
+- **Explicit capture**: remember, capture, save, note, record, log this, store this, keep track, don't forget, jot down
+- **Decision keywords**: decide, decided, chose, choose, selected, picked, went with, opted for, settling on, concluded, determined
+- **Reasoning indicators**: because, rationale, reason, since, instead of, over, vs
 
 **Format (ADR-style):**
 ```markdown
@@ -42,8 +42,8 @@ Architectural and technical decisions with rationale.
 Established code patterns and conventions.
 
 **Trigger signals:**
-- "pattern", "convention", "standard", "always use"
-- "the way we", "how we", "approach for"
+- **Pattern keywords**: pattern, convention, standard, always use, best practice, the way we do, our approach, boilerplate, template
+- **Usage phrases**: how we, the way we, approach for
 
 **Format:**
 ```markdown
@@ -63,8 +63,7 @@ Established code patterns and conventions.
 Progress and accomplishments during a sprint.
 
 **Trigger signals:**
-- "sprint", "completed", "done", "shipped", "finished"
-- "accomplished", "delivered", "released"
+- **Sprint keywords**: sprint, completed, done, shipped, finished, accomplished, delivered, released, launched, merged, deployed, wrapped up
 
 **Action:** Append to active sprint file under "## Completed" section.
 
@@ -72,8 +71,8 @@ Progress and accomplishments during a sprint.
 Core information about the product.
 
 **Trigger signals:**
-- "stack", "using", "architecture", "tech"
-- "product is", "app does", "system handles"
+- **Fact keywords**: stack, using, architecture, tech, we use, built with, powered by, our setup, configured with, our stack, our architecture
+- **System phrases**: product is, app does, system handles
 
 **Action:** Update relevant section in product.md.
 
@@ -98,6 +97,47 @@ ELSE IF content contains product signals
 ELSE
   → Ask user to clarify category
 ```
+
+## False Positive Prevention
+
+### Valid Trigger Examples
+✅ **At sentence start:**
+- "Remember: we chose PostgreSQL"
+- "Capture this decision about auth"
+- "Note: always use TypeScript strict mode"
+
+✅ **After colon separator:**
+- "Important to remember: API rate limit is 100/min"
+- "Don't forget: run migrations before deploy"
+
+✅ **Clear command phrase:**
+- "Please remember this pattern"
+- "Save to memory: user model schema"
+
+### Invalid Trigger Examples (Skip These)
+❌ **Inside code blocks:**
+```typescript
+// Don't forget to validate input
+const remember = (data) => cache.set(data)
+```
+
+❌ **In quoted text:**
+- The docs say "remember to set NODE_ENV"
+- Error: "Failed to capture screenshot"
+
+❌ **Incidental mentions:**
+- "I forget the exact syntax" (not a capture command)
+- "The function remembers state" (describing behavior)
+- "Don't forget your password" (casual speech)
+
+❌ **In file paths or URLs:**
+- `/utils/remember-me.ts`
+- `https://example.com/capture-endpoint`
+
+### Detection Rules
+1. **Position check**: Keyword must be at sentence start OR after colon
+2. **Context check**: Skip if inside backticks, quotes, paths, URLs
+3. **Intent check**: Must be an imperative command, not descriptive text
 
 ## Best Practices
 

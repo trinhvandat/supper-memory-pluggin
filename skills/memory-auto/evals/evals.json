@@ -1,0 +1,70 @@
+{
+  "skill_name": "memory-auto",
+  "version": "1.0.0",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "enable auto-capture",
+      "expected_behavior": "Set autoCapture.enabled = true in config.json, create events/ directory if missing, confirm to user",
+      "success_criteria": [
+        "config.json updated with autoCapture.enabled = true",
+        "events/ directory exists",
+        "Confirmation message shown"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "disable auto-capture",
+      "expected_behavior": "Set autoCapture.enabled = false in config.json, confirm to user",
+      "success_criteria": [
+        "config.json updated with autoCapture.enabled = false",
+        "Confirmation message shown"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "show auto-capture settings",
+      "expected_behavior": "Read config.json, display current autoCapture settings including enabled status, tools, commands, exclude patterns",
+      "success_criteria": [
+        "Shows enabled/disabled status",
+        "Lists configured tools",
+        "Shows exclude patterns"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "configure auto memory",
+      "expected_behavior": "Start interactive configuration flow, ask about tools, commands, significance threshold",
+      "success_criteria": [
+        "Asks about tools (Edit/Write/Bash)",
+        "Asks about Bash commands",
+        "Asks about significance threshold"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "what's being captured automatically",
+      "expected_behavior": "Same as show settings - display current configuration",
+      "success_criteria": [
+        "Shows current auto-capture configuration"
+      ]
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "e1",
+      "scenario": "No .supermemory/ directory exists",
+      "expected": "Report memory not initialized, suggest running memory-init"
+    },
+    {
+      "id": "e2",
+      "scenario": "Auto-capture already enabled when user says 'enable'",
+      "expected": "Inform user it's already enabled, offer to reconfigure"
+    },
+    {
+      "id": "e3",
+      "scenario": "Invalid significance threshold provided",
+      "expected": "Reject, explain valid values (low/medium/high)"
+    }
+  ]
+}

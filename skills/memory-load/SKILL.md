@@ -1,7 +1,7 @@
 ---
 name: memory-load
-description: "Load product context into the current session. Reads product facts, recent decisions, and sprint history. Use at session start or when asking 'what do you know about this project', 'load context', 'recall project', or 'show product memory'."
-version: 1.2.0
+description: "Load product context into the current session. Reads product facts, recent decisions, sprint history, and preferences. Use at session start or when asking 'what do you know about this project', 'load context', 'recall project', 'show product memory'. Auto-loaded on session start when hooks enabled."
+version: 2.0.0
 ---
 
 # Memory Load
@@ -20,9 +20,27 @@ Check if `.supermemory/config.json` exists in project root.
 
 ```
 IF .supermemory/config.json does NOT exist:
-  → Tell user: "No product memory found in this project.
-    Say 'init product memory' to start tracking context."
-  → STOP. Do not proceed.
+  IF called with --auto flag:
+    → Return silently (no error message)
+    → STOP.
+  ELSE:
+    → Tell user: "No product memory found in this project.
+      Say 'init product memory' to start tracking context."
+    → STOP. Do not proceed.
+```
+
+### Step 1a: Check Auto Mode
+
+```
+IF skill called with `--auto` flag:
+  → Set SILENT_MODE = true
+  → Skip all user confirmations
+  → Do not show "Product Context Loaded" header
+  → Only inject context, no output messages
+
+IF settings.autoLoad == false AND SILENT_MODE:
+  → SKIP entirely (user disabled auto-load)
+  → Return silently without loading
 ```
 
 Read config.json to get:
@@ -38,9 +56,10 @@ Total budget from config: `maxContextTokens` (default 4000)
 Allocate:
 ```
 product.md:        40% (~1600 tokens)
-Recent sprints:    30% (~1200 tokens)
+Recent sprints:    25% (~1000 tokens)
 Relevant decisions: 20% (~800 tokens)
-Patterns:          10% (~400 tokens)
+Preferences:       10% (~400 tokens)
+Patterns:           5% (~200 tokens)
 ```
 
 Use rough estimate: 1 line ≈ 10 tokens.
@@ -125,6 +144,20 @@ IF remaining < 40 tokens:
   → Note: "Patterns available — use 'show patterns' to view."
 ```
 
+### Step 6.5: Load Preferences (Budget: 10%)
+
+```
+IF `.supermemory/preferences.json` exists AND config.preferences.enabled:
+  1. Read preferences.json
+  2. Extract high-confidence preferences (confidence > 0.7)
+  3. Format as compact line:
+     "Preferences: pnpm, vitest, tailwind, tabs"
+  4. Budget: ~400 tokens (10% of default 4000)
+
+IF preferences.json missing or empty:
+  → Skip silently
+```
+
 ### Step 7: Augment from Cloud (supermemory/hybrid modes)
 
 ```
@@ -151,7 +184,7 @@ Format and present loaded context:
 **Project:** [name] — [one-line description from product.md]
 **Stack:** [framework] / [language] / [database] / [ORM]
 **Stage:** [MVP/Beta/Production]
-**Mode:** [local / supermemory / hybrid]
+**Preferences:** [high-confidence preferences from Step 6.5, or omit if empty]
 
 ### Current Sprint [N]: [Title]
 > Status: [Active/Completed] | Goals: [X/Y completed]
@@ -168,6 +201,15 @@ Format and present loaded context:
 
 ---
 Context loaded ([X] tokens). Ask me anything about this project.
+```
+
+**Silent Mode (--auto flag):**
+```
+IF SILENT_MODE:
+  → Inject the context block above WITHOUT any surrounding messages
+  → Do not show "Product Context Loaded" header
+  → Do not show "Context loaded. Ask me anything."
+  → Context is silently available for the session
 ```
 
 ### Step 9: Handle Special Requests

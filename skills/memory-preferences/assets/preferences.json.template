@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "{{TIMESTAMP}}",
+  "codingStyle": {
+    "indentation": null,
+    "quotes": null,
+    "semicolons": null,
+    "trailingCommas": null,
+    "_observations": []
+  },
+  "toolPreferences": {
+    "packageManager": null,
+    "testRunner": null,
+    "linter": null,
+    "formatter": null,
+    "_observations": []
+  },
+  "architectureChoices": {
+    "stateManagement": null,
+    "dataFetching": null,
+    "styling": null,
+    "orm": null,
+    "auth": null,
+    "_observations": []
+  },
+  "namingConventions": {
+    "components": null,
+    "functions": null,
+    "constants": null,
+    "files": null,
+    "_observations": []
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "1.2.0",
+  "version": "2.0.0",
   "mode": "{{MODE}}",
   "project": "{{PROJECT_SLUG}}",
   "createdAt": "{{CREATED_AT}}",
@@ -9,8 +9,58 @@
   },
   "settings": {
     "autoLoad": true,
-    "autoCapture": false,
     "maxContextTokens": 4000,
     "sprintRetention": 5
+  },
+  "autoCapture": {
+    "enabled": false,
+    "tools": {
+      "Edit": true,
+      "Write": true,
+      "Bash": {
+        "enabled": true,
+        "commands": {
+          "git commit": true,
+          "git push": true,
+          "npm install": true,
+          "yarn add": true,
+          "pnpm add": true,
+          "test": true,
+          "build": false,
+          "start": false
+        }
+      }
+    },
+    "excludePatterns": [
+      "node_modules/**",
+      ".git/**",
+      "*.lock",
+      "*.log",
+      ".env*",
+      ".supermemory/**",
+      "*.pem",
+      "*.key",
+      "*.p12",
+      "*.pfx",
+      "credentials*",
+      "secrets.*",
+      "*secret*",
+      ".aws/**",
+      ".ssh/**"
+    ],
+    "significanceThreshold": "medium",
+    "sessionRetention": 3,
+    "digestRetention": 7
+  },
+  "signalKeywords": {
+    "capture": ["remember", "capture", "save", "note", "record", "log this", "store this", "keep track", "don't forget", "jot down"],
+    "decision": ["decided", "chose", "selected", "picked", "went with", "opted for", "settling on", "concluded"],
+    "pattern": ["pattern", "convention", "standard", "always use", "best practice", "the way we do", "our approach"],
+    "sprint": ["completed", "done", "shipped", "finished", "delivered", "released", "launched", "merged", "deployed"],
+    "fact": ["we use", "built with", "powered by", "our setup", "configured with", "our stack"]
+  },
+  "preferences": {
+    "enabled": true,
+    "trackPatterns": ["codingStyle", "toolPreferences", "architectureChoices", "namingConventions"]
   }
 }

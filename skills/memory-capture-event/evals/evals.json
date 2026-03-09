@@ -1,0 +1,286 @@
+{
+  "skill_name": "memory-capture-event",
+  "version": "1.0.0",
+  "description": "Test scenarios for PostToolUse hook event processing",
+  "note": "This is a SYSTEM skill — not directly invoked by users. Tests verify hook integration behavior.",
+  "evals": [
+    {
+      "id": 1,
+      "scenario": "Successful Edit capture",
+      "hook_context": {
+        "tool_name": "Edit",
+        "tool_args": {
+          "file_path": "src/components/LoginForm.tsx",
+          "old_string": "const LoginForm = () => {",
+          "new_string": "const LoginForm = ({ onSubmit }: Props) => {"
+        },
+        "tool_result": {
+          "success": true,
+          "output": "File edited successfully"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Edit": true
+          },
+          "significanceThreshold": "medium",
+          "excludePatterns": ["node_modules/**", ".git/**", "**/*.lock"]
+        }
+      },
+      "expected_outcome": "Event captured to .supermemory/events/session-{id}.md with MEDIUM significance",
+      "expected_significance_range": [50, 70],
+      "notes": "Tests: basic Edit tool capture, significance scoring, session file write"
+    },
+    {
+      "id": 2,
+      "scenario": "Excluded file (node_modules)",
+      "hook_context": {
+        "tool_name": "Edit",
+        "tool_args": {
+          "file_path": "node_modules/react/index.js",
+          "old_string": "...",
+          "new_string": "..."
+        },
+        "tool_result": {
+          "success": true,
+          "output": "File edited"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Edit": true
+          },
+          "excludePatterns": ["node_modules/**", ".git/**"]
+        }
+      },
+      "expected_outcome": "SKIP — file matches exclude pattern. No event captured.",
+      "notes": "Tests: exclusion pattern matching prevents node_modules capture"
+    },
+    {
+      "id": 3,
+      "scenario": "Bash git commit capture",
+      "hook_context": {
+        "tool_name": "Bash",
+        "tool_args": {
+          "command": "git commit -m \"Add user authentication flow\""
+        },
+        "tool_result": {
+          "success": true,
+          "output": "[main 3a8f9c2] Add user authentication flow\n 5 files changed, 234 insertions(+), 12 deletions(-)"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Bash": {
+              "enabled": true,
+              "commands": {
+                "gitCommit": true,
+                "gitPush": false,
+                "install": false
+              }
+            }
+          },
+          "significanceThreshold": "medium"
+        }
+      },
+      "expected_outcome": "Event captured with HIGH significance (score >= 70)",
+      "expected_significance_range": [70, 90],
+      "notes": "Tests: Bash command matching, git commit is high significance"
+    },
+    {
+      "id": 4,
+      "scenario": "Failed tool execution (no capture)",
+      "hook_context": {
+        "tool_name": "Write",
+        "tool_args": {
+          "file_path": "src/lib/utils.ts",
+          "content": "export const helper = () => {}"
+        },
+        "tool_result": {
+          "success": false,
+          "error": "Permission denied"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Write": true
+          }
+        }
+      },
+      "expected_outcome": "SKIP — tool execution failed. No event captured.",
+      "notes": "Tests: failed actions are never captured"
+    },
+    {
+      "id": 5,
+      "scenario": "Auto-capture disabled globally",
+      "hook_context": {
+        "tool_name": "Write",
+        "tool_args": {
+          "file_path": "src/lib/database.ts",
+          "content": "export const db = createConnection();"
+        },
+        "tool_result": {
+          "success": true,
+          "output": "File created"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": false,
+          "tools": {
+            "Write": true
+          }
+        }
+      },
+      "expected_outcome": "SKIP — autoCapture.enabled is false. No event captured.",
+      "notes": "Tests: global disable flag prevents all captures"
+    },
+    {
+      "id": 6,
+      "scenario": "Duplicate action within 60 seconds",
+      "hook_context": {
+        "tool_name": "Edit",
+        "tool_args": {
+          "file_path": "src/components/Button.tsx",
+          "old_string": "const Button = () => {",
+          "new_string": "const Button = (props) => {"
+        },
+        "tool_result": {
+          "success": true,
+          "output": "File edited"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Edit": true
+          }
+        }
+      },
+      "precondition": "Same file was edited 30 seconds ago",
+      "expected_outcome": "SKIP — duplicate action detected. No new event captured.",
+      "notes": "Tests: deduplication prevents rapid-fire duplicate captures"
+    },
+    {
+      "id": 7,
+      "scenario": "High significance auto-promotion",
+      "hook_context": {
+        "tool_name": "Edit",
+        "tool_args": {
+          "file_path": "src/db/schema.ts",
+          "old_string": "export const users = ...",
+          "new_string": "export const users = pgTable('users', { id: serial('id'), role: varchar('role') });"
+        },
+        "tool_result": {
+          "success": true,
+          "output": "Schema updated"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Edit": true
+          },
+          "significanceThreshold": "medium"
+        }
+      },
+      "expected_outcome": "Event captured to session log AND auto-promoted to decisions.md (score >= 75)",
+      "expected_significance_range": [75, 95],
+      "notes": "Tests: high-significance events are auto-promoted to long-term memory"
+    },
+    {
+      "id": 8,
+      "scenario": "Below threshold (no capture)",
+      "hook_context": {
+        "tool_name": "Edit",
+        "tool_args": {
+          "file_path": "README.md",
+          "old_string": "# My Project",
+          "new_string": "# My Project (Updated)"
+        },
+        "tool_result": {
+          "success": true,
+          "output": "File edited"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Edit": true
+          },
+          "significanceThreshold": "high"
+        }
+      },
+      "expected_outcome": "SKIP — significance score below threshold (70). No event captured.",
+      "expected_significance_range": [20, 40],
+      "notes": "Tests: threshold filtering prevents low-significance captures"
+    },
+    {
+      "id": 9,
+      "scenario": "Write to .supermemory (infinite loop prevention)",
+      "hook_context": {
+        "tool_name": "Write",
+        "tool_args": {
+          "file_path": ".supermemory/events/session-123.md",
+          "content": "### Event entry"
+        },
+        "tool_result": {
+          "success": true,
+          "output": "File written"
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Write": true
+          }
+        }
+      },
+      "expected_outcome": "SKIP — CRITICAL: file path in .supermemory/ excluded. Prevents infinite loop.",
+      "notes": "Tests: infinite loop prevention for writes to memory directory"
+    },
+    {
+      "id": 10,
+      "scenario": "Bash command not tracked",
+      "hook_context": {
+        "tool_name": "Bash",
+        "tool_args": {
+          "command": "ls -la"
+        },
+        "tool_result": {
+          "success": true,
+          "output": "total 64\ndrwxr-xr-x ..."
+        }
+      },
+      "config": {
+        "autoCapture": {
+          "enabled": true,
+          "tools": {
+            "Bash": {
+              "enabled": true,
+              "commands": {
+                "gitCommit": true,
+                "gitPush": true,
+                "install": false
+              }
+            }
+          }
+        }
+      },
+      "expected_outcome": "SKIP — command 'ls' not in tracked commands list. No event captured.",
+      "notes": "Tests: only configured Bash commands are captured"
+    }
+  ]
+}
